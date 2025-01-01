@@ -40,6 +40,7 @@ which enables all specified features.
 
 ## Modules
 
+- [`_examples`](./_examples/README.md)
 - [`generators`](./generators/README.md)
 - [`rust_doc`](./rust_doc/README.md)
 - [`wiki`](./wiki/README.md)
