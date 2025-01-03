@@ -13,6 +13,8 @@
 
 ## Configuration
 
+
+
 ```rust
 pub struct Configuration {
 	pub package: String,
@@ -26,7 +28,9 @@ pub struct Configuration {
 	pub structure: WikiStructure,
 }
 ```
+
 ## Fields
+
 - `package` : `String`
 
 	The package to document. See [cargo-pkgid](https://doc.rust-lang.org/cargo/commands/cargo-pkgid.html)
@@ -74,17 +78,25 @@ which enables all specified features.
 
 ## UnitStruct
 
+
+
 ```rust
 pub struct UnitStruct;
 ```
 
+
 ## TupleStruct
+
+
 
 ```rust
 pub struct TupleStruct(/* private field */, /* private field */)
 ```
 
+
 ## Basic
+
+
 
 ```rust
 pub struct Basic {
@@ -92,11 +104,15 @@ pub struct Basic {
 	pub type: String,
 }
 ```
+
 ## Fields
+
 - `type_` : `String`
 - `type` : `String`
 
 ## ComplexStruct
+
+
 
 ```rust
 pub struct ComplexStruct<'a, T: 'a + ?Sized, U: Default = i32> {
@@ -105,7 +121,9 @@ pub struct ComplexStruct<'a, T: 'a + ?Sized, U: Default = i32> {
 	pub slice: &'a [u32; 50],
 }
 ```
+
 ## Fields
+
 - `reference` : `&'a T`
 
 	This is a reference
@@ -113,6 +131,8 @@ pub struct ComplexStruct<'a, T: 'a + ?Sized, U: Default = i32> {
 - `slice` : `&'a [u32; 50]`
 
 ## PredicateStruct
+
+
 
 ```rust
 pub struct PredicateStruct<'a, T, U>
@@ -124,11 +144,15 @@ where
 	/* private fields */
 }
 ```
+
 ## Fields
+
 - `reference` : `&'a T`
 - `value` : `U`
 
 ## HRTBPredicateStruct
+
+
 
 ```rust
 pub struct HRTBPredicateStruct<'a, T, U, F>
@@ -142,10 +166,16 @@ where
 	/* private fields */
 }
 ```
+
 ## Fields
+
 - `reference` : `&'a T`
 - `value` : `U`
 - `transformer` : `F`
+
+
+---
+
 
 
 # generators 
@@ -168,9 +198,16 @@ where
 
 ## GenericGenerator
 
+
+
 ```rust
 pub struct GenericGenerator;
 ```
+
+
+
+---
+
 
 
 # module_gen 
@@ -181,9 +218,12 @@ pub struct GenericGenerator;
 - [`ModuleField`](./struct.ModuleField.md)
 - [`ModuleDocumentation`](./struct.ModuleDocumentation.md)
 - [`ModuleContent`](./struct.ModuleContent.md)
+- [`InnerModuleContent`](./struct.InnerModuleContent.md)
 - [`ModuleGenerator`](./struct.ModuleGenerator.md)
 
 ## ModuleItems
+
+
 
 ```rust
 pub struct ModuleItems<'a> {
@@ -197,7 +237,9 @@ pub struct ModuleItems<'a> {
 	pub consts: Vec<ModuleField<'a>>,
 }
 ```
+
 ## Fields
+
 - `modules` : `Vec<ModuleField<'a>>`
 - `traits` : `Vec<ModuleField<'a>>`
 - `functions` : `Vec<ModuleField<'a>>`
@@ -209,6 +251,8 @@ pub struct ModuleItems<'a> {
 
 ## ModuleField
 
+
+
 ```rust
 pub struct ModuleField<'a> {
 	pub name: &'a str,
@@ -216,12 +260,16 @@ pub struct ModuleField<'a> {
 	pub description: &'a str,
 }
 ```
+
 ## Fields
+
 - `name` : `&'a str`
 - `link` : `String`
 - `description` : `&'a str`
 
 ## ModuleDocumentation
+
+
 
 ```rust
 pub struct ModuleDocumentation<'a> {
@@ -232,7 +280,9 @@ pub struct ModuleDocumentation<'a> {
 	pub inner_modules: Vec<ModuleDocumentation<'a>>,
 }
 ```
+
 ## Fields
+
 - `file_path` : `String`
 - `title` : `&'a str`
 - `module_items` : `ModuleItems<'a>`
@@ -241,21 +291,43 @@ pub struct ModuleDocumentation<'a> {
 
 ## ModuleContent
 
+
+
 ```rust
 pub struct ModuleContent<'a> {
 	pub file_path: String,
 	pub kind: rustdoc_types::ItemKind,
 	pub title: &'a str,
-	pub page: String,
+	pub inner: Vec<InnerModuleContent>,
 }
 ```
+
 ## Fields
+
 - `file_path` : `String`
 - `kind` : `rustdoc_types::ItemKind`
 - `title` : `&'a str`
-- `page` : `String`
+- `inner` : `Vec<InnerModuleContent>`
+
+## InnerModuleContent
+
+
+
+```rust
+pub struct InnerModuleContent {
+	pub title: String,
+	pub content: String,
+}
+```
+
+## Fields
+
+- `title` : `String`
+- `content` : `String`
 
 ## ModuleGenerator
+
+
 
 ```rust
 pub struct ModuleGenerator<'a> {
@@ -268,7 +340,9 @@ pub struct ModuleGenerator<'a> {
 	pub external_crate: &'a crate::generators::ExternalCrates,
 }
 ```
+
 ## Fields
+
 - `configuration` : `&'a crate::Configuration`
 - `prefix_path` : `String`
 - `module_file_name` : `&'a str`
@@ -276,6 +350,10 @@ pub struct ModuleGenerator<'a> {
 - `index` : `&'a crate::generators::Index`
 - `paths` : `&'a crate::generators::Paths`
 - `external_crate` : `&'a crate::generators::ExternalCrates`
+
+
+---
+
 
 
 # struct_gen 
@@ -286,9 +364,16 @@ pub struct ModuleGenerator<'a> {
 
 ## StructGenerator
 
+
+
 ```rust
 pub struct StructGenerator;
 ```
+
+
+
+---
+
 
 
 # type_gen 
@@ -299,9 +384,16 @@ pub struct StructGenerator;
 
 ## TypeGenerator
 
+
+
 ```rust
 pub struct TypeGenerator;
 ```
+
+
+
+---
+
 
 
 # visibility_gen 
@@ -312,12 +404,23 @@ pub struct TypeGenerator;
 
 ## VisibilityGenerator
 
+
+
 ```rust
 pub struct VisibilityGenerator;
 ```
 
 
+
+---
+
+
+
 # rust_doc 
+
+
+
+---
 
 
 
