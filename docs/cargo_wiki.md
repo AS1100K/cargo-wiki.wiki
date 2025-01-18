@@ -296,7 +296,7 @@ pub struct ModuleDocumentation<'a> {
 ```rust
 pub struct ModuleContent<'a> {
 	pub file_path: String,
-	pub kind: rustdoc_types::ItemKind,
+	pub kind: ItemKind,
 	pub title: &'a str,
 	pub inner: Vec<InnerModuleContent>,
 }
@@ -305,7 +305,7 @@ pub struct ModuleContent<'a> {
 ## Fields
 
 - `file_path` : `String`
-- `kind` : `rustdoc_types::ItemKind`
+- `kind` : `ItemKind`
 - `title` : `&'a str`
 - `inner` : `Vec<InnerModuleContent>`
 
@@ -331,25 +331,25 @@ pub struct InnerModuleContent {
 
 ```rust
 pub struct ModuleGenerator<'a> {
-	pub configuration: &'a crate::Configuration,
+	pub configuration: &'a Configuration,
 	pub prefix_path: String,
 	pub module_file_name: &'a str,
-	pub root_item: &'a rustdoc_types::Item,
-	pub index: &'a crate::generators::Index,
-	pub paths: &'a crate::generators::Paths,
-	pub external_crate: &'a crate::generators::ExternalCrates,
+	pub root_item: &'a Item,
+	pub index: &'a Index,
+	pub paths: &'a Paths,
+	pub external_crate: &'a ExternalCrates,
 }
 ```
 
 ## Fields
 
-- `configuration` : `&'a crate::Configuration`
+- `configuration` : `&'a Configuration`
 - `prefix_path` : `String`
 - `module_file_name` : `&'a str`
-- `root_item` : `&'a rustdoc_types::Item`
-- `index` : `&'a crate::generators::Index`
-- `paths` : `&'a crate::generators::Paths`
-- `external_crate` : `&'a crate::generators::ExternalCrates`
+- `root_item` : `&'a Item`
+- `index` : `&'a Index`
+- `paths` : `&'a Paths`
+- `external_crate` : `&'a ExternalCrates`
 
 
 ---
