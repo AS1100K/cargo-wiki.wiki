@@ -29,6 +29,8 @@ pub struct Configuration {
 }
 ```
 
+
+
 ## Fields
 
 - `package` : `String`
@@ -78,12 +80,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for Configuration`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -196,6 +203,8 @@ fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
 - [`UnitStruct`](./struct.UnitStruct.md)
 - [`TupleStruct`](./struct.TupleStruct.md)
 - [`Basic`](./struct.Basic.md)
+
+	This is a very basic struct
 - [`ComplexStruct`](./struct.ComplexStruct.md)
 - [`PredicateStruct`](./struct.PredicateStruct.md)
 - [`HRTBPredicateStruct`](./struct.HRTBPredicateStruct.md)
@@ -209,6 +218,8 @@ fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
 ```rust
 pub struct UnitStruct;
 ```
+
+
 
 
 
@@ -237,12 +248,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for UnitStruct`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -299,6 +315,8 @@ pub struct TupleStruct(/* private field */, /* private field */)
 
 
 
+
+
 ## Trait Implementations
 
 `impl<T> Borrow<T> for TupleStruct
@@ -322,12 +340,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for TupleStruct`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -383,6 +406,8 @@ pub struct Basic {
 }
 ```
 
+This is a very basic struct
+
 ## Fields
 
 - `type_` : `String`
@@ -414,12 +439,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for Basic`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -476,6 +506,8 @@ pub struct ComplexStruct<'a, T: 'a + ?Sized, U: Default = i32> {
 }
 ```
 
+
+
 ## Fields
 
 - `reference` : `&'a T`
@@ -510,12 +542,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for ComplexStruct<'a, T, U>`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -593,6 +630,8 @@ where
 }
 ```
 
+
+
 ## Fields
 
 - `reference` : `&'a T`
@@ -624,12 +663,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for PredicateStruct<'a, T, U>`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -709,6 +753,8 @@ where
 }
 ```
 
+Uses Higher-Rank Trait Bounds (HRTBs)
+
 ## Fields
 
 - `reference` : `&'a T`
@@ -741,12 +787,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for HRTBPredicateStruct<'a, T, U, F>`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -850,6 +901,8 @@ pub struct FunctionGenerator;
 
 
 
+
+
 ## Implementations
 
 ```rust
@@ -881,12 +934,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for FunctionGenerator`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -952,6 +1010,8 @@ pub struct GenericGenerator;
 
 
 
+
+
 ## Implementations
 
 ```rust
@@ -995,12 +1055,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for GenericGenerator`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -1066,6 +1131,8 @@ pub struct ImplsGenerator;
 
 
 
+
+
 ## Implementations
 
 ```rust
@@ -1097,12 +1164,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for ImplsGenerator`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -1180,6 +1252,8 @@ pub struct ModuleItems<'a> {
 }
 ```
 
+
+
 ## Fields
 
 - `modules` : `Vec<ModuleField<'a>>`
@@ -1231,12 +1305,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for ModuleItems<'a>`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -1323,6 +1402,8 @@ pub struct ModuleField<'a> {
 }
 ```
 
+
+
 ## Fields
 
 - `name` : `&'a str`
@@ -1369,12 +1450,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for ModuleField<'a>`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -1457,6 +1543,8 @@ pub struct ModuleDocumentation<'a> {
 }
 ```
 
+
+
 ## Fields
 
 - `file_path` : `String`
@@ -1505,12 +1593,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for ModuleDocumentation<'a>`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -1598,6 +1691,8 @@ pub struct ModuleContent<'a> {
 }
 ```
 
+
+
 ## Fields
 
 - `file_path` : `String`
@@ -1645,12 +1740,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for ModuleContent<'a>`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -1730,6 +1830,8 @@ pub struct InnerModuleContent {
 }
 ```
 
+
+
 ## Fields
 
 - `title` : `String`
@@ -1775,12 +1877,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for InnerModuleContent`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -1865,6 +1972,8 @@ pub struct ModuleGenerator<'a> {
 }
 ```
 
+
+
 ## Fields
 
 - `configuration` : `&'a Configuration`
@@ -1911,12 +2020,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for ModuleGenerator<'a>`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -1984,6 +2098,8 @@ pub struct StructGenerator;
 
 
 
+
+
 ## Trait Implementations
 
 `impl<T> Borrow<T> for StructGenerator
@@ -2007,12 +2123,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for StructGenerator`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -2043,6 +2164,8 @@ fn type_id(self: &Self) -> TypeId;
 `impl Generator for StructGenerator`
 
 ```rust
+/// Generate Code Syntax for `Struct`. See [Template.html](https://github.com/AS1100K/cargo-wiki/blob/main/Template.md#struct-syntax-block)
+/// for more info.
 fn generate_page(item: &Item, index: &Index, paths: &Paths, external_crates: &ExternalCrates) -> Result<Vec<InnerModuleContent>>;
 ```
 
@@ -2084,6 +2207,8 @@ pub struct TypeGenerator;
 
 
 
+
+
 ## Implementations
 
 ```rust
@@ -2119,12 +2244,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for TypeGenerator`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
@@ -2190,6 +2320,8 @@ pub struct VisibilityGenerator;
 
 
 
+
+
 ## Implementations
 
 ```rust
@@ -2221,12 +2353,17 @@ where
 	U: From<T>`
 
 ```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
 fn into(self: Self) -> U;
 ```
 
 `impl<T> From<T> for VisibilityGenerator`
 
 ```rust
+/// Returns the argument unchanged.
 fn from(t: T) -> T;
 ```
 
