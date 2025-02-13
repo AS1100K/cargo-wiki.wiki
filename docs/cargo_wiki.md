@@ -7,9 +7,13 @@
 - [`generators`](./generators/README.md)
 - [`rust_doc`](./rust_doc/README.md)
 - [`wiki`](./wiki/README.md)
+
 ## Structs
 
 - [`Configuration`](./struct.Configuration.md)
+
+## Enums
+
 - [`MarkdownFlavor`](./enum.MarkdownFlavor.md)
 
 	Markdown Flavor to be used
@@ -521,6 +525,7 @@ fn eq(self: &Self, other: &WikiStructure) -> bool;
 
 
 # struct_examples 
+
 
 ## Structs
 
@@ -1197,7 +1202,8 @@ where
 
 # enum_examples 
 
-## Structs
+
+## Enums
 
 - [`Direction`](./enum.Direction.md)
 
@@ -1720,6 +1726,7 @@ where
 
 # enum_gen 
 
+
 ## Structs
 
 - [`EnumGenerator`](./struct.EnumGenerator.md)
@@ -1829,6 +1836,7 @@ fn generate_page(item: &Item, index: &Index, paths: &Paths, external_crates: &Ex
 
 # fn_gen 
 
+
 ## Structs
 
 - [`FunctionGenerator`](./struct.FunctionGenerator.md)
@@ -1937,6 +1945,7 @@ fn type_id(self: &Self) -> TypeId;
 
 
 # generic_gen 
+
 
 ## Structs
 
@@ -2059,6 +2068,7 @@ fn type_id(self: &Self) -> TypeId;
 
 # impls_gen 
 
+
 ## Structs
 
 - [`ImplsGenerator`](./struct.ImplsGenerator.md)
@@ -2167,6 +2177,7 @@ fn type_id(self: &Self) -> TypeId;
 
 
 # module_gen 
+
 
 ## Structs
 
@@ -3022,6 +3033,7 @@ fn type_id(self: &Self) -> TypeId;
 
 # struct_gen 
 
+
 ## Structs
 
 - [`StructGenerator`](./struct.StructGenerator.md)
@@ -3132,6 +3144,7 @@ fn generate_page(item: &Item, index: &Index, paths: &Paths, external_crates: &Ex
 
 
 # type_gen 
+
 
 ## Structs
 
@@ -3245,6 +3258,7 @@ fn type_id(self: &Self) -> TypeId;
 
 
 # visibility_gen 
+
 
 ## Structs
 
