@@ -206,9 +206,11 @@ Markdown Flavor to be used
 
 ## Variants
 
-`GitHub`
+- `GitHub`
+
 	GitHub Markdown Flavor
-`GitLab`
+- `GitLab`
+
 	GitLab Markdown Flavor
 
 
@@ -357,9 +359,11 @@ Structure of the wiki
 
 ## Variants
 
-`Directory`
+- `Directory`
+
 	Structure via directory. This will create multiple directories.
-`SingleFile`
+- `SingleFile`
+
 	A Single file for the entire crate.
 
 
@@ -1216,13 +1220,17 @@ An enumeration for directions
 
 ## Variants
 
-`North`
+- `North`
+
 	Points North
-`South`
+- `South`
+
 	Points South
-`East`
+- `East`
+
 	Points East
-`West`
+- `West`
+
 	Points West
 
 
@@ -1336,11 +1344,14 @@ An enumeration for traffic light states
 
 ## Variants
 
-`Red`
+- `Red`
+
 	Red light - Stop
-`Yellow`
+- `Yellow`
+
 	Yellow light - Caution
-`Green`
+- `Green`
+
 	Green light - Go
 
 
@@ -1447,13 +1458,17 @@ An enumeration representing different types of weather
 
 ## Variants
 
-`Sunny`
+- `Sunny`
+
 	Sunny weather with optional temperature
-`Rainy`
+- `Rainy`
+
 	Rainy weather with precipitation amount
-`Cloudy`
+- `Cloudy`
+
 	Cloudy weather
-`Snowy`
+- `Snowy`
+
 	Snowy weather with snowfall amount
 
 
@@ -1559,11 +1574,14 @@ An enumeration for result status
 
 ## Variants
 
-`Success`
+- `Success`
+
 	Operation succeeded with value
-`Failure`
+- `Failure`
+
 	Operation failed with error
-`Pending`
+- `Pending`
+
 	Operation pending
 
 
