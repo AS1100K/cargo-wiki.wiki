@@ -32,6 +32,8 @@ pub struct Configuration {
 	pub no_deps: bool,
 	pub markdown_flavor: MarkdownFlavor,
 	pub structure: WikiStructure,
+	pub default_link_file_extension: String,
+	pub default_module_file_name: String,
 }
 ```
 
@@ -59,6 +61,13 @@ which enables all specified features.
 - `no_deps` : `bool`
 - `markdown_flavor` : `MarkdownFlavor`
 - `structure` : `WikiStructure`
+- `default_link_file_extension` : `String`
+
+	Sets the default file extension that will be used for all
+links. This doesn't change file type.
+- `default_module_file_name` : `String`
+
+	Sets the default file name for module files
 
 
 
@@ -2897,7 +2906,6 @@ fn clone(self: &Self) -> InnerModuleContent;
 pub struct ModuleGenerator<'a> {
 	pub configuration: &'a Configuration,
 	pub prefix_path: String,
-	pub module_file_name: &'a str,
 	pub root_item: &'a Item,
 	pub index: &'a Index,
 	pub paths: &'a Paths,
@@ -2911,7 +2919,6 @@ pub struct ModuleGenerator<'a> {
 
 - `configuration` : `&'a Configuration`
 - `prefix_path` : `String`
-- `module_file_name` : `&'a str`
 - `root_item` : `&'a Item`
 - `index` : `&'a Index`
 - `paths` : `&'a Paths`
@@ -2921,7 +2928,7 @@ pub struct ModuleGenerator<'a> {
 ## Implementations
 
 ```rust
-fn new(configuration: &'a Configuration, prefix_path: String, module_file_name: &'a str, root_item: &'a Item, index: &'a Index, paths: &'a Paths, external_crate: &'a ExternalCrates) -> Self;
+fn new(configuration: &'a Configuration, prefix_path: String, root_item: &'a Item, index: &'a Index, paths: &'a Paths, external_crate: &'a ExternalCrates) -> Self;
 ```
 
 ```rust
