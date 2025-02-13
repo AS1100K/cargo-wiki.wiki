@@ -10,6 +10,12 @@
 ## Structs
 
 - [`Configuration`](./struct.Configuration.md)
+- [`MarkdownFlavor`](./enum.MarkdownFlavor.md)
+
+	Markdown Flavor to be used
+- [`WikiStructure`](./enum.WikiStructure.md)
+
+	Structure of the wiki
 
 ## Configuration
 
@@ -185,6 +191,308 @@ fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
 `impl RefUnwindSafe for Configuration`
 
 
+## MarkdownFlavor
+
+
+
+```rust
+pub enum MarkdownFlavor {
+	GitHub,
+	GitLab,
+}
+```
+
+Markdown Flavor to be used
+
+## Variants
+
+`GitHub`
+	GitHub Markdown Flavor
+`GitLab`
+	GitLab Markdown Flavor
+
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for MarkdownFlavor
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for MarkdownFlavor
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T> CloneToUninit for MarkdownFlavor
+where
+	T: Clone`
+
+```rust
+unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+```
+
+`impl<T, U> Into<U> for MarkdownFlavor
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for MarkdownFlavor`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for MarkdownFlavor
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for MarkdownFlavor
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for MarkdownFlavor
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl<T> ToOwned for MarkdownFlavor
+where
+	T: Clone`
+
+```rust
+fn to_owned(self: &Self) -> T;
+```
+
+```rust
+fn clone_into(self: &Self, target: &mut T);
+```
+
+`impl Debug for MarkdownFlavor`
+
+```rust
+fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
+```
+
+`impl ValueEnum for MarkdownFlavor`
+
+```rust
+fn value_variants<'a>() -> &'a [Self];
+```
+
+```rust
+fn to_possible_value<'a>(self: &Self) -> Option<PossibleValue>;
+```
+
+`impl Clone for MarkdownFlavor`
+
+```rust
+fn clone(self: &Self) -> MarkdownFlavor;
+```
+
+`impl StructuralPartialEq for MarkdownFlavor`
+
+`impl PartialEq for MarkdownFlavor`
+
+```rust
+fn eq(self: &Self, other: &MarkdownFlavor) -> bool;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl Send for MarkdownFlavor`
+
+`impl Sync for MarkdownFlavor`
+
+`impl Freeze for MarkdownFlavor`
+
+`impl Unpin for MarkdownFlavor`
+
+`impl UnwindSafe for MarkdownFlavor`
+
+`impl RefUnwindSafe for MarkdownFlavor`
+
+
+## WikiStructure
+
+
+
+```rust
+pub enum WikiStructure {
+	Directory,
+	SingleFile,
+}
+```
+
+Structure of the wiki
+
+## Variants
+
+`Directory`
+	Structure via directory. This will create multiple directories.
+`SingleFile`
+	A Single file for the entire crate.
+
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for WikiStructure
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for WikiStructure
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T> CloneToUninit for WikiStructure
+where
+	T: Clone`
+
+```rust
+unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+```
+
+`impl<T, U> Into<U> for WikiStructure
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for WikiStructure`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for WikiStructure
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for WikiStructure
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for WikiStructure
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl<T> ToOwned for WikiStructure
+where
+	T: Clone`
+
+```rust
+fn to_owned(self: &Self) -> T;
+```
+
+```rust
+fn clone_into(self: &Self, target: &mut T);
+```
+
+`impl Debug for WikiStructure`
+
+```rust
+fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
+```
+
+`impl ValueEnum for WikiStructure`
+
+```rust
+fn value_variants<'a>() -> &'a [Self];
+```
+
+```rust
+fn to_possible_value<'a>(self: &Self) -> Option<PossibleValue>;
+```
+
+`impl Clone for WikiStructure`
+
+```rust
+fn clone(self: &Self) -> WikiStructure;
+```
+
+`impl StructuralPartialEq for WikiStructure`
+
+`impl PartialEq for WikiStructure`
+
+```rust
+fn eq(self: &Self, other: &WikiStructure) -> bool;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl Send for WikiStructure`
+
+`impl Sync for WikiStructure`
+
+`impl Freeze for WikiStructure`
+
+`impl Unpin for WikiStructure`
+
+`impl UnwindSafe for WikiStructure`
+
+`impl RefUnwindSafe for WikiStructure`
+
+
 
 # _examples 
 
@@ -194,6 +502,9 @@ fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
 - [`struct_examples`](./struct_examples/README.md)
 
 	Generics are mostly tested here
+- [`enum_examples`](./enum_examples/README.md)
+
+	Enum are tested here
 
 
 # struct_examples 
@@ -871,11 +1182,506 @@ where
 
 
 
+# enum_examples 
+
+## Structs
+
+- [`Direction`](./enum.Direction.md)
+
+	An enumeration for directions
+- [`TrafficLight`](./enum.TrafficLight.md)
+
+	An enumeration for traffic light states
+- [`Weather`](./enum.Weather.md)
+
+	An enumeration representing different types of wea
+- [`Status`](./enum.Status.md)
+
+	An enumeration for result status
+
+## Direction
+
+
+
+```rust
+pub enum Direction {
+	North,
+	South,
+	East,
+	West,
+}
+```
+
+An enumeration for directions
+
+## Variants
+
+`North`
+	Points North
+`South`
+	Points South
+`East`
+	Points East
+`West`
+	Points West
+
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for Direction
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for Direction
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for Direction
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for Direction`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for Direction
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for Direction
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for Direction
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl Debug for Direction`
+
+```rust
+fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
+```
+
+`impl StructuralPartialEq for Direction`
+
+`impl PartialEq for Direction`
+
+```rust
+fn eq(self: &Self, other: &Direction) -> bool;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl Send for Direction`
+
+`impl Sync for Direction`
+
+`impl Freeze for Direction`
+
+`impl Unpin for Direction`
+
+`impl UnwindSafe for Direction`
+
+`impl RefUnwindSafe for Direction`
+
+
+## TrafficLight
+
+
+
+```rust
+pub enum TrafficLight {
+	Red,
+	Yellow,
+	Green,
+}
+```
+
+An enumeration for traffic light states
+
+## Variants
+
+`Red`
+	Red light - Stop
+`Yellow`
+	Yellow light - Caution
+`Green`
+	Green light - Go
+
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for TrafficLight
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for TrafficLight
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for TrafficLight
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for TrafficLight`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for TrafficLight
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for TrafficLight
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for TrafficLight
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl Debug for TrafficLight`
+
+```rust
+fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl Send for TrafficLight`
+
+`impl Sync for TrafficLight`
+
+`impl Freeze for TrafficLight`
+
+`impl Unpin for TrafficLight`
+
+`impl UnwindSafe for TrafficLight`
+
+`impl RefUnwindSafe for TrafficLight`
+
+
+## Weather
+
+
+
+```rust
+pub enum Weather {
+	Sunny(0),
+	Rainy(0),
+	Cloudy,
+	Snowy(0),
+}
+```
+
+An enumeration representing different types of weather
+
+## Variants
+
+`Sunny`
+	Sunny weather with optional temperature
+`Rainy`
+	Rainy weather with precipitation amount
+`Cloudy`
+	Cloudy weather
+`Snowy`
+	Snowy weather with snowfall amount
+
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for Weather
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for Weather
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for Weather
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for Weather`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for Weather
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for Weather
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for Weather
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl Debug for Weather`
+
+```rust
+fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl Send for Weather`
+
+`impl Sync for Weather`
+
+`impl Freeze for Weather`
+
+`impl Unpin for Weather`
+
+`impl UnwindSafe for Weather`
+
+`impl RefUnwindSafe for Weather`
+
+
+## Status
+
+
+
+```rust
+pub enum Status<T, E> {
+	Success(0),
+	Failure(0),
+	Pending,
+}
+```
+
+An enumeration for result status
+
+## Variants
+
+`Success`
+	Operation succeeded with value
+`Failure`
+	Operation failed with error
+`Pending`
+	Operation pending
+
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for Status<T, E>
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for Status<T, E>
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for Status<T, E>
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for Status<T, E>`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for Status<T, E>
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for Status<T, E>
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for Status<T, E>
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl<T: Debug, E: Debug> Debug for Status<T, E>`
+
+```rust
+fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl<T, E> Send for Status<T, E>
+where
+	T: Send,
+	E: Send`
+
+`impl<T, E> Sync for Status<T, E>
+where
+	T: Sync,
+	E: Sync`
+
+`impl<T, E> Freeze for Status<T, E>
+where
+	T: Freeze,
+	E: Freeze`
+
+`impl<T, E> Unpin for Status<T, E>
+where
+	T: Unpin,
+	E: Unpin`
+
+`impl<T, E> UnwindSafe for Status<T, E>
+where
+	T: UnwindSafe,
+	E: UnwindSafe`
+
+`impl<T, E> RefUnwindSafe for Status<T, E>
+where
+	T: RefUnwindSafe,
+	E: RefUnwindSafe`
+
+
+
+---
+
+
+
 # generators 
 
 
 ## Modules
 
+- [`enum_gen`](./enum_gen/README.md)
 - [`fn_gen`](./fn_gen/README.md)
 - [`generic_gen`](./generic_gen/README.md)
 - [`impls_gen`](./impls_gen/README.md)
@@ -883,6 +1689,115 @@ where
 - [`struct_gen`](./struct_gen/README.md)
 - [`type_gen`](./type_gen/README.md)
 - [`visibility_gen`](./visibility_gen/README.md)
+
+
+# enum_gen 
+
+## Structs
+
+- [`EnumGenerator`](./struct.EnumGenerator.md)
+
+## EnumGenerator
+
+
+
+```rust
+pub struct EnumGenerator;
+```
+
+
+
+
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for EnumGenerator
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for EnumGenerator
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for EnumGenerator
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for EnumGenerator`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for EnumGenerator
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for EnumGenerator
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for EnumGenerator
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl Generator for EnumGenerator`
+
+```rust
+fn generate_page(item: &Item, index: &Index, paths: &Paths, external_crates: &ExternalCrates) -> Result<Vec<InnerModuleContent>>;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl Send for EnumGenerator`
+
+`impl Sync for EnumGenerator`
+
+`impl Freeze for EnumGenerator`
+
+`impl Unpin for EnumGenerator`
+
+`impl UnwindSafe for EnumGenerator`
+
+`impl RefUnwindSafe for EnumGenerator`
+
+
+
+---
+
 
 
 # fn_gen 
