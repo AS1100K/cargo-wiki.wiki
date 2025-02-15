@@ -4,6 +4,7 @@
 ## Modules
 
 - [`_examples`](./_examples/README.md)
+- [`blocks`](./blocks/README.md)
 - [`generators`](./generators/README.md)
 - [`rust_doc`](./rust_doc/README.md)
 - [`wiki`](./wiki/README.md)
@@ -1702,6 +1703,1223 @@ where
 where
 	T: RefUnwindSafe,
 	E: RefUnwindSafe`
+
+
+
+---
+
+
+
+# blocks 
+
+
+## Modules
+
+- [`inline`](./inline/README.md)
+
+## Structs
+
+- [`EmptyElement`](./struct.EmptyElement.md)
+- [`NLines`](./struct.NLines.md)
+- [`ListBlock`](./struct.ListBlock.md)
+- [`DropDown`](./struct.DropDown.md)
+
+## EmptyElement
+
+
+
+```rust
+pub struct EmptyElement;
+```
+
+
+
+
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for EmptyElement
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for EmptyElement
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for EmptyElement
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for EmptyElement`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for EmptyElement
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for EmptyElement
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for EmptyElement
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl ToMarkdown for EmptyElement`
+
+```rust
+fn expects_new_line(self: &Self) -> bool;
+```
+
+```rust
+fn to_markdown(self: &Self) -> String;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl Send for EmptyElement`
+
+`impl Sync for EmptyElement`
+
+`impl Freeze for EmptyElement`
+
+`impl Unpin for EmptyElement`
+
+`impl UnwindSafe for EmptyElement`
+
+`impl RefUnwindSafe for EmptyElement`
+
+
+## NLines
+
+
+
+```rust
+pub struct NLines(/* private field */)
+```
+
+
+
+
+
+## Implementations
+
+```rust
+fn new(n_lines: u8) -> Self;
+```
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for NLines
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for NLines
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for NLines
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for NLines`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for NLines
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for NLines
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for NLines
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl ToMarkdown for NLines`
+
+```rust
+fn expects_new_line(self: &Self) -> bool;
+```
+
+```rust
+fn to_markdown(self: &Self) -> String;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl Send for NLines`
+
+`impl Sync for NLines`
+
+`impl Freeze for NLines`
+
+`impl Unpin for NLines`
+
+`impl UnwindSafe for NLines`
+
+`impl RefUnwindSafe for NLines`
+
+
+## ListBlock
+
+
+
+```rust
+pub struct ListBlock {
+	/* private fields */
+}
+```
+
+
+
+
+
+## Implementations
+
+```rust
+fn new_ordered_list() -> Self;
+```
+
+```rust
+fn new_unordered_list() -> Self;
+```
+
+```rust
+fn push<N, D>(self: &mut Self, item_name: N, item_description: D)
+where
+	N: ToMarkdown + 'static,
+	D: ToMarkdown + 'static;
+```
+
+```rust
+fn push_c<N, D>(self: Self, item_name: N, item_description: D) -> Self
+where
+	N: ToMarkdown + 'static,
+	D: ToMarkdown + 'static;
+```
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for ListBlock
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for ListBlock
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for ListBlock
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for ListBlock`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for ListBlock
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for ListBlock
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for ListBlock
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl ToMarkdown for ListBlock`
+
+```rust
+fn expects_new_line(self: &Self) -> bool;
+```
+
+```rust
+fn to_markdown(self: &Self) -> String;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl !Send for ListBlock`
+
+`impl !Sync for ListBlock`
+
+`impl Freeze for ListBlock`
+
+`impl Unpin for ListBlock`
+
+`impl !UnwindSafe for ListBlock`
+
+`impl !RefUnwindSafe for ListBlock`
+
+
+## DropDown
+
+
+
+```rust
+pub struct DropDown {
+	/* private fields */
+}
+```
+
+
+
+
+
+## Implementations
+
+```rust
+fn new_closed<S, I>(summary: S, inner: I) -> Self
+where
+	S: ToMarkdown + 'static,
+	I: ToMarkdown + 'static;
+```
+
+```rust
+fn new_opened<S, I>(summary: S, inner: I) -> Self
+where
+	S: ToMarkdown + 'static,
+	I: ToMarkdown + 'static;
+```
+
+```rust
+fn push<S, I>(self: &mut Self, inner: I)
+where
+	S: ToMarkdown + 'static,
+	I: ToMarkdown + 'static;
+```
+
+```rust
+fn push_c<I>(self: Self, inner: I) -> Self
+where
+	I: ToMarkdown + 'static;
+```
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for DropDown
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for DropDown
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for DropDown
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for DropDown`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for DropDown
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for DropDown
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for DropDown
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl ToMarkdown for DropDown`
+
+```rust
+fn expects_new_line(self: &Self) -> bool;
+```
+
+```rust
+fn to_markdown(self: &Self) -> String;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl !Send for DropDown`
+
+`impl !Sync for DropDown`
+
+`impl Freeze for DropDown`
+
+`impl Unpin for DropDown`
+
+`impl !UnwindSafe for DropDown`
+
+`impl !RefUnwindSafe for DropDown`
+
+
+
+# inline 
+
+
+## Structs
+
+- [`Space`](./struct.Space.md)
+- [`Text`](./struct.Text.md)
+- [`Bold`](./struct.Bold.md)
+- [`Italic`](./struct.Italic.md)
+- [`Underline`](./struct.Underline.md)
+- [`CodeSpan`](./struct.CodeSpan.md)
+
+## Space
+
+
+
+```rust
+pub struct Space(/* private field */)
+```
+
+
+
+
+
+## Implementations
+
+```rust
+fn new(n_times: u8) -> Self;
+```
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for Space
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for Space
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for Space
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for Space`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for Space
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for Space
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for Space
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl ToMarkdown for Space`
+
+```rust
+fn expects_new_line(self: &Self) -> bool;
+```
+
+```rust
+fn to_markdown(self: &Self) -> String;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl Send for Space`
+
+`impl Sync for Space`
+
+`impl Freeze for Space`
+
+`impl Unpin for Space`
+
+`impl UnwindSafe for Space`
+
+`impl RefUnwindSafe for Space`
+
+
+## Text
+
+
+
+```rust
+pub struct Text(/* private field */)
+```
+
+
+
+
+
+## Implementations
+
+```rust
+fn new(text: String) -> Self;
+```
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for Text
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for Text
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for Text
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for Text`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for Text
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for Text
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for Text
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl From<String> for Text`
+
+```rust
+fn from(value: String) -> Self;
+```
+
+`impl From<&str> for Text`
+
+```rust
+fn from(value: &str) -> Self;
+```
+
+`impl ToMarkdown for Text`
+
+```rust
+fn expects_new_line(self: &Self) -> bool;
+```
+
+```rust
+fn to_markdown(self: &Self) -> String;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl Send for Text`
+
+`impl Sync for Text`
+
+`impl Freeze for Text`
+
+`impl Unpin for Text`
+
+`impl UnwindSafe for Text`
+
+`impl RefUnwindSafe for Text`
+
+
+## Bold
+
+
+
+```rust
+pub struct Bold(/* private field */)
+```
+
+
+
+
+
+## Implementations
+
+```rust
+fn new<E>(element: E) -> Self
+where
+	E: ToMarkdown + 'static;
+```
+
+```rust
+fn push<E>(self: &mut Self, element: E)
+where
+	E: ToMarkdown + 'static;
+```
+
+```rust
+fn push_c<E>(self: Self, element: E) -> Self
+where
+	E: ToMarkdown + 'static;
+```
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for Bold
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for Bold
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for Bold
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for Bold`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for Bold
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for Bold
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for Bold
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl ToMarkdown for Bold`
+
+```rust
+fn expects_new_line(self: &Self) -> bool;
+```
+
+```rust
+fn to_markdown(self: &Self) -> String;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl !Send for Bold`
+
+`impl !Sync for Bold`
+
+`impl Freeze for Bold`
+
+`impl Unpin for Bold`
+
+`impl !UnwindSafe for Bold`
+
+`impl !RefUnwindSafe for Bold`
+
+
+## Italic
+
+
+
+```rust
+pub struct Italic(/* private field */)
+```
+
+
+
+
+
+## Implementations
+
+```rust
+fn new<E>(element: E) -> Self
+where
+	E: ToMarkdown + 'static;
+```
+
+```rust
+fn push<E>(self: &mut Self, element: E)
+where
+	E: ToMarkdown + 'static;
+```
+
+```rust
+fn push_c<E>(self: Self, element: E) -> Self
+where
+	E: ToMarkdown + 'static;
+```
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for Italic
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for Italic
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for Italic
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for Italic`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for Italic
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for Italic
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for Italic
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl ToMarkdown for Italic`
+
+```rust
+fn expects_new_line(self: &Self) -> bool;
+```
+
+```rust
+fn to_markdown(self: &Self) -> String;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl !Send for Italic`
+
+`impl !Sync for Italic`
+
+`impl Freeze for Italic`
+
+`impl Unpin for Italic`
+
+`impl !UnwindSafe for Italic`
+
+`impl !RefUnwindSafe for Italic`
+
+
+## Underline
+
+
+
+```rust
+pub struct Underline(/* private field */)
+```
+
+
+
+
+
+## Implementations
+
+```rust
+fn new<E>(element: E) -> Self
+where
+	E: ToMarkdown + 'static;
+```
+
+```rust
+fn push<E>(self: &mut Self, element: E)
+where
+	E: ToMarkdown + 'static;
+```
+
+```rust
+fn push_c<E>(self: Self, element: E) -> Self
+where
+	E: ToMarkdown + 'static;
+```
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for Underline
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for Underline
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for Underline
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for Underline`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for Underline
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for Underline
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for Underline
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl ToMarkdown for Underline`
+
+```rust
+fn expects_new_line(self: &Self) -> bool;
+```
+
+```rust
+fn to_markdown(self: &Self) -> String;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl !Send for Underline`
+
+`impl !Sync for Underline`
+
+`impl Freeze for Underline`
+
+`impl Unpin for Underline`
+
+`impl !UnwindSafe for Underline`
+
+`impl !RefUnwindSafe for Underline`
+
+
+## CodeSpan
+
+
+
+```rust
+pub struct CodeSpan(/* private field */)
+```
+
+
+
+
+
+## Implementations
+
+```rust
+fn new(code: String) -> Self;
+```
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for CodeSpan
+where
+	T: ?Sized`
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for CodeSpan
+where
+	T: ?Sized`
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T, U> Into<U> for CodeSpan
+where
+	U: From<T>`
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for CodeSpan`
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for CodeSpan
+where
+	U: TryFrom<T>`
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for CodeSpan
+where
+	U: Into<T>`
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for CodeSpan
+where
+	T: 'static + ?Sized`
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl From<String> for CodeSpan`
+
+```rust
+fn from(value: String) -> Self;
+```
+
+`impl From<&str> for CodeSpan`
+
+```rust
+fn from(value: &str) -> Self;
+```
+
+`impl ToMarkdown for CodeSpan`
+
+```rust
+fn expects_new_line(self: &Self) -> bool;
+```
+
+```rust
+fn to_markdown(self: &Self) -> String;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl Send for CodeSpan`
+
+`impl Sync for CodeSpan`
+
+`impl Freeze for CodeSpan`
+
+`impl Unpin for CodeSpan`
+
+`impl UnwindSafe for CodeSpan`
+
+`impl RefUnwindSafe for CodeSpan`
 
 
 
