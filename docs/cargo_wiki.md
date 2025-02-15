@@ -39,6 +39,7 @@ pub struct Configuration {
 	pub structure: WikiStructure,
 	pub default_link_file_extension: String,
 	pub default_module_file_name: String,
+	pub html_root_url: String,
 }
 ```
 
@@ -48,12 +49,12 @@ pub struct Configuration {
 <summary>Fields</summary>
 
 
-- `package` : `String`
+- `package` : [String](https://doc.rust-lang.org/nightly/alloc/string/struct.String.html)
 
 	The package to document. See [cargo-pkgid](https://doc.rust-lang.org/cargo/commands/cargo-pkgid.html)
 for the SPEC format.
 - `workspace` : `bool`
-- `features` : `String`
+- `features` : [String](https://doc.rust-lang.org/nightly/alloc/string/struct.String.html)
 
 	Space or comma separated list of features to activate. Features of workspace members may be
 enabled with package-name/feature-name syntax. This flag may be specified multiple times,
@@ -66,15 +67,16 @@ which enables all specified features.
 	Do not activate the default feature of the selected packages.
 - `document_private_items` : `bool`
 - `no_deps` : `bool`
-- `markdown_flavor` : `MarkdownFlavor`
-- `structure` : `WikiStructure`
-- `default_link_file_extension` : `String`
+- `markdown_flavor` : [MarkdownFlavor](https://github.com/AS1100K/cargo-wiki/wiki/cargo_wiki/enum.MarkdownFlavor.md)
+- `structure` : [WikiStructure](https://github.com/AS1100K/cargo-wiki/wiki/cargo_wiki/enum.WikiStructure.md)
+- `default_link_file_extension` : [String](https://doc.rust-lang.org/nightly/alloc/string/struct.String.html)
 
 	Sets the default file extension that will be used for all
 links. This doesn't change file type.
-- `default_module_file_name` : `String`
+- `default_module_file_name` : [String](https://doc.rust-lang.org/nightly/alloc/string/struct.String.html)
 
 	Sets the default file name for module files
+- `html_root_url` : [String](https://doc.rust-lang.org/nightly/alloc/string/struct.String.html)
 
 </details>
 
@@ -822,7 +824,7 @@ fn type_id(self: &Self) -> TypeId;
 
 
 ```rust
-pub struct TupleStruct(/* private field */, /* private field */)
+pub struct TupleStruct(i32, u64, Basic)
 ```
 
 
@@ -831,6 +833,9 @@ pub struct TupleStruct(/* private field */, /* private field */)
 <summary>Fields</summary>
 
 
+- `i32`
+- `u64`
+- [Basic](https://github.com/AS1100K/cargo-wiki/wiki/cargo_wiki/_examples/struct_examples/struct.Basic.md)
 
 </details>
 
@@ -959,8 +964,8 @@ This is a very basic struct
 <summary>Fields</summary>
 
 
-- `type_` : `String`
-- `type` : `String`
+- `type_` : [String](https://doc.rust-lang.org/nightly/alloc/string/struct.String.html)
+- `type` : [String](https://doc.rust-lang.org/nightly/alloc/string/struct.String.html)
 
 </details>
 
@@ -3624,12 +3629,219 @@ fn to_markdown(self: &Self) -> String;
 
 ## Structs
 
+- [`InlineGroup`](./struct.InlineGroup.md)
 - [`Space`](./struct.Space.md)
 - [`Text`](./struct.Text.md)
 - [`Bold`](./struct.Bold.md)
 - [`Italic`](./struct.Italic.md)
 - [`Underline`](./struct.Underline.md)
 - [`CodeSpan`](./struct.CodeSpan.md)
+- [`Link`](./struct.Link.md)
+
+## InlineGroup
+
+
+
+```rust
+pub struct InlineGroup {
+	/* private fields */
+}
+```
+
+
+
+<details close>
+<summary>Fields</summary>
+
+
+
+</details>
+
+
+
+## Implementations
+
+```rust
+fn new() -> Self;
+```
+
+```rust
+fn push<E>(self: &mut Self, element: E)
+where
+	E: ToMarkdown + 'static;
+```
+
+```rust
+fn push_c<E>(self: Self, element: E) -> Self
+where
+	E: ToMarkdown + 'static;
+```
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for InlineGroup
+where
+	T: ?Sized`
+
+
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for InlineGroup
+where
+	T: ?Sized`
+
+
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T> CloneToUninit for InlineGroup
+where
+	T: Clone`
+
+
+
+```rust
+unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+```
+
+`impl<T, U> Into<U> for InlineGroup
+where
+	U: From<T>`
+
+
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for InlineGroup`
+
+
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for InlineGroup
+where
+	U: TryFrom<T>`
+
+
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for InlineGroup
+where
+	U: Into<T>`
+
+
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for InlineGroup
+where
+	T: 'static + ?Sized`
+
+
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl<T> ToOwned for InlineGroup
+where
+	T: Clone`
+
+
+
+```rust
+fn to_owned(self: &Self) -> T;
+```
+
+```rust
+fn clone_into(self: &Self, target: &mut T);
+```
+
+`impl<T> DynClone for InlineGroup
+where
+	T: Clone`
+
+
+
+```rust
+fn __clone_box(self: &Self, _: Private) -> *mut ();
+```
+
+`impl Debug for InlineGroup`
+
+
+
+```rust
+fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
+```
+
+`impl Clone for InlineGroup`
+
+
+
+```rust
+fn clone(self: &Self) -> InlineGroup;
+```
+
+`impl ToMarkdown for InlineGroup`
+
+
+
+```rust
+fn expects_new_line(self: &Self) -> bool;
+```
+
+```rust
+fn to_markdown(self: &Self) -> String;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl !Send for InlineGroup`
+
+
+
+`impl !Sync for InlineGroup`
+
+
+
+`impl Freeze for InlineGroup`
+
+
+
+`impl Unpin for InlineGroup`
+
+
+
+`impl !UnwindSafe for InlineGroup`
+
+
+
+`impl !RefUnwindSafe for InlineGroup`
+
 
 ## Space
 
@@ -4867,6 +5079,201 @@ fn to_markdown(self: &Self) -> String;
 `impl RefUnwindSafe for CodeSpan`
 
 
+## Link
+
+
+
+```rust
+pub struct Link(/* private field */, /* private field */)
+```
+
+
+
+<details close>
+<summary>Fields</summary>
+
+
+
+</details>
+
+
+
+## Implementations
+
+```rust
+fn new(text: String, url: String) -> Self;
+```
+
+```rust
+fn empty() -> Self;
+```
+
+
+
+## Trait Implementations
+
+`impl<T> Borrow<T> for Link
+where
+	T: ?Sized`
+
+
+
+```rust
+fn borrow(self: &Self) -> &T;
+```
+
+`impl<T> BorrowMut<T> for Link
+where
+	T: ?Sized`
+
+
+
+```rust
+fn borrow_mut(self: &mut Self) -> &mut T;
+```
+
+`impl<T> CloneToUninit for Link
+where
+	T: Clone`
+
+
+
+```rust
+unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+```
+
+`impl<T, U> Into<U> for Link
+where
+	U: From<T>`
+
+
+
+```rust
+/// Calls `U::from(self)`.
+/// 
+/// That is, this conversion is whatever the implementation of
+/// <code>[From]&lt;T&gt; for U</code> chooses to do.
+fn into(self: Self) -> U;
+```
+
+`impl<T> From<T> for Link`
+
+
+
+```rust
+/// Returns the argument unchanged.
+fn from(t: T) -> T;
+```
+
+`impl<T, U> TryInto<U> for Link
+where
+	U: TryFrom<T>`
+
+
+
+```rust
+fn try_into(self: Self) -> Result<U, >;
+```
+
+`impl<T, U> TryFrom<U> for Link
+where
+	U: Into<T>`
+
+
+
+```rust
+fn try_from(value: U) -> Result<T, >;
+```
+
+`impl<T> Any for Link
+where
+	T: 'static + ?Sized`
+
+
+
+```rust
+fn type_id(self: &Self) -> TypeId;
+```
+
+`impl<T> ToOwned for Link
+where
+	T: Clone`
+
+
+
+```rust
+fn to_owned(self: &Self) -> T;
+```
+
+```rust
+fn clone_into(self: &Self, target: &mut T);
+```
+
+`impl<T> DynClone for Link
+where
+	T: Clone`
+
+
+
+```rust
+fn __clone_box(self: &Self, _: Private) -> *mut ();
+```
+
+`impl Debug for Link`
+
+
+
+```rust
+fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
+```
+
+`impl Clone for Link`
+
+
+
+```rust
+fn clone(self: &Self) -> Link;
+```
+
+`impl ToMarkdown for Link`
+
+
+
+```rust
+fn expects_new_line(self: &Self) -> bool;
+```
+
+```rust
+fn to_markdown(self: &Self) -> String;
+```
+
+
+
+## Auto Trait Implementations
+
+`impl Send for Link`
+
+
+
+`impl Sync for Link`
+
+
+
+`impl Freeze for Link`
+
+
+
+`impl Unpin for Link`
+
+
+
+`impl UnwindSafe for Link`
+
+
+
+`impl RefUnwindSafe for Link`
+
+
 
 ---
 
@@ -4997,7 +5404,7 @@ fn type_id(self: &Self) -> TypeId;
 
 
 ```rust
-fn generate_page(item: &Item, index: &Index, paths: &Paths, external_crates: &ExternalCrates) -> Result<Document>;
+fn generate_page(item: &Item, index: &Index, paths: &Paths, external_crates: &ExternalCrates, config: &Configuration) -> Result<Document>;
 ```
 
 
@@ -5501,14 +5908,14 @@ pub struct ModuleItems<'a> {
 <summary>Fields</summary>
 
 
-- `modules` : `Vec<ModuleField<'a>>`
-- `traits` : `Vec<ModuleField<'a>>`
-- `functions` : `Vec<ModuleField<'a>>`
-- `macros` : `Vec<ModuleField<'a>>`
-- `re_exports` : `Vec<ModuleField<'a>>`
-- `structs` : `Vec<ModuleField<'a>>`
-- `enums` : `Vec<ModuleField<'a>>`
-- `consts` : `Vec<ModuleField<'a>>`
+- `modules` : [Vec<ModuleField<'a>>](https://doc.rust-lang.org/nightly/alloc/vec/struct.Vec.html)
+- `traits` : [Vec<ModuleField<'a>>](https://doc.rust-lang.org/nightly/alloc/vec/struct.Vec.html)
+- `functions` : [Vec<ModuleField<'a>>](https://doc.rust-lang.org/nightly/alloc/vec/struct.Vec.html)
+- `macros` : [Vec<ModuleField<'a>>](https://doc.rust-lang.org/nightly/alloc/vec/struct.Vec.html)
+- `re_exports` : [Vec<ModuleField<'a>>](https://doc.rust-lang.org/nightly/alloc/vec/struct.Vec.html)
+- `structs` : [Vec<ModuleField<'a>>](https://doc.rust-lang.org/nightly/alloc/vec/struct.Vec.html)
+- `enums` : [Vec<ModuleField<'a>>](https://doc.rust-lang.org/nightly/alloc/vec/struct.Vec.html)
+- `consts` : [Vec<ModuleField<'a>>](https://doc.rust-lang.org/nightly/alloc/vec/struct.Vec.html)
 
 </details>
 
@@ -5701,7 +6108,7 @@ pub struct ModuleField<'a> {
 
 
 - `name` : `&'a str`
-- `link` : `String`
+- `link` : [String](https://doc.rust-lang.org/nightly/alloc/string/struct.String.html)
 - `description` : `&'a str`
 
 </details>
@@ -5888,11 +6295,11 @@ pub struct ModuleDocumentation<'a> {
 <summary>Fields</summary>
 
 
-- `file_path` : `String`
+- `file_path` : [String](https://doc.rust-lang.org/nightly/alloc/string/struct.String.html)
 - `title` : `&'a str`
-- `module_items` : `ModuleItems<'a>`
-- `content` : `Vec<ModuleContent<'a>>`
-- `inner_modules` : `Vec<ModuleDocumentation<'a>>`
+- `module_items` : [ModuleItems<'a>](https://github.com/AS1100K/cargo-wiki/wiki/cargo_wiki/generators/module_gen/struct.ModuleItems.md)
+- `content` : [Vec<ModuleContent<'a>>](https://doc.rust-lang.org/nightly/alloc/vec/struct.Vec.html)
+- `inner_modules` : [Vec<ModuleDocumentation<'a>>](https://doc.rust-lang.org/nightly/alloc/vec/struct.Vec.html)
 
 </details>
 
@@ -6085,10 +6492,10 @@ pub struct ModuleContent<'a> {
 <summary>Fields</summary>
 
 
-- `file_path` : `String`
-- `kind` : `ItemKind`
+- `file_path` : [String](https://doc.rust-lang.org/nightly/alloc/string/struct.String.html)
+- `kind` : [ItemKind](rustdoc_types/enum.ItemKind.html)
 - `title` : `&'a str`
-- `inner` : `Document`
+- `inner` : [Document](https://github.com/AS1100K/cargo-wiki/wiki/cargo_wiki/blocks/.md)
 
 </details>
 
@@ -6276,7 +6683,7 @@ pub struct ModuleGenerator<'a> {
 
 
 - `configuration` : `&'a Configuration`
-- `prefix_path` : `String`
+- `prefix_path` : [String](https://doc.rust-lang.org/nightly/alloc/string/struct.String.html)
 - `root_item` : `&'a Item`
 - `index` : `&'a Index`
 - `paths` : `&'a Paths`
@@ -6517,7 +6924,7 @@ fn type_id(self: &Self) -> TypeId;
 ```rust
 /// Generate Code Syntax for `Struct`. See [Template.html](https://github.com/AS1100K/cargo-wiki/blob/main/Template.md#struct-syntax-block)
 /// for more info.
-fn generate_page(item: &Item, index: &Index, paths: &Paths, external_crates: &ExternalCrates) -> Result<Document>;
+fn generate_page(item: &Item, index: &Index, paths: &Paths, external_crates: &ExternalCrates, config: &Configuration) -> Result<Document>;
 ```
 
 
@@ -6585,7 +6992,15 @@ fn type_to_string(type_: &Type) -> String;
 ```
 
 ```rust
+fn type_to_link(type_: &Type, paths: &Paths, external_crates: &ExternalCrates, config: &Configuration) -> InlineGroup;
+```
+
+```rust
 fn path_to_string(path: &Path) -> String;
+```
+
+```rust
+fn item_summary_to_url(is_this_crate: bool, path: &ItemSummary, config: &Configuration) -> String;
 ```
 
 
