@@ -148,7 +148,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for Configuration
@@ -237,6 +237,10 @@ fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
 
 
 
+`impl UnsafeUnpin for Configuration`
+
+
+
 `impl Unpin for Configuration`
 
 
@@ -309,7 +313,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for MarkdownFlavor
@@ -352,7 +356,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for MarkdownFlavor
@@ -445,6 +449,10 @@ fn eq(self: &Self, other: &MarkdownFlavor) -> bool;
 
 
 
+`impl UnsafeUnpin for MarkdownFlavor`
+
+
+
 `impl Unpin for MarkdownFlavor`
 
 
@@ -517,7 +525,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for WikiStructure
@@ -560,7 +568,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for WikiStructure
@@ -650,6 +658,10 @@ fn eq(self: &Self, other: &WikiStructure) -> bool;
 
 
 `impl Freeze for WikiStructure`
+
+
+
+`impl UnsafeUnpin for WikiStructure`
 
 
 
@@ -779,7 +791,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for UnitStruct
@@ -805,6 +817,10 @@ fn type_id(self: &Self) -> TypeId;
 
 
 `impl Freeze for UnitStruct`
+
+
+
+`impl UnsafeUnpin for UnitStruct`
 
 
 
@@ -907,7 +923,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for TupleStruct
@@ -933,6 +949,10 @@ fn type_id(self: &Self) -> TypeId;
 
 
 `impl Freeze for TupleStruct`
+
+
+
+`impl UnsafeUnpin for TupleStruct`
 
 
 
@@ -1037,7 +1057,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for Basic
@@ -1063,6 +1083,10 @@ fn type_id(self: &Self) -> TypeId;
 
 
 `impl Freeze for Basic`
+
+
+
+`impl UnsafeUnpin for Basic`
 
 
 
@@ -1171,7 +1195,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for ComplexStruct<'a, T, U>
@@ -1190,27 +1214,39 @@ fn type_id(self: &Self) -> TypeId;
 
 `impl<'a, T, U> Send for ComplexStruct<'a, T, U>
 where
+	&'a T: Send,
 	U: Send,
-	T: Sync + ?Sized`
+	T: ?Sized`
 
 
 
 `impl<'a, T, U> Sync for ComplexStruct<'a, T, U>
 where
+	&'a T: Sync,
 	U: Sync,
-	T: Sync + ?Sized`
+	T: ?Sized`
 
 
 
 `impl<'a, T, U> Freeze for ComplexStruct<'a, T, U>
 where
+	&'a T: Freeze,
 	U: Freeze,
+	T: ?Sized`
+
+
+
+`impl<'a, T, U> UnsafeUnpin for ComplexStruct<'a, T, U>
+where
+	&'a T: UnsafeUnpin,
+	U: UnsafeUnpin,
 	T: ?Sized`
 
 
 
 `impl<'a, T, U> Unpin for ComplexStruct<'a, T, U>
 where
+	&'a T: Unpin,
 	U: Unpin,
 	T: ?Sized`
 
@@ -1218,15 +1254,17 @@ where
 
 `impl<'a, T, U> UnwindSafe for ComplexStruct<'a, T, U>
 where
+	&'a T: UnwindSafe,
 	U: UnwindSafe,
-	T: RefUnwindSafe + ?Sized`
+	T: ?Sized`
 
 
 
 `impl<'a, T, U> RefUnwindSafe for ComplexStruct<'a, T, U>
 where
+	&'a T: RefUnwindSafe,
 	U: RefUnwindSafe,
-	T: RefUnwindSafe + ?Sized`
+	T: ?Sized`
 
 
 ## PredicateStruct
@@ -1323,7 +1361,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for PredicateStruct<'a, T, U>
@@ -1342,27 +1380,39 @@ fn type_id(self: &Self) -> TypeId;
 
 `impl<'a, T, U> Send for PredicateStruct<'a, T, U>
 where
+	&'a T: Send,
 	U: Send,
-	T: Sync + ?Sized`
+	T: ?Sized`
 
 
 
 `impl<'a, T, U> Sync for PredicateStruct<'a, T, U>
 where
+	&'a T: Sync,
 	U: Sync,
-	T: Sync + ?Sized`
+	T: ?Sized`
 
 
 
 `impl<'a, T, U> Freeze for PredicateStruct<'a, T, U>
 where
+	&'a T: Freeze,
 	U: Freeze,
+	T: ?Sized`
+
+
+
+`impl<'a, T, U> UnsafeUnpin for PredicateStruct<'a, T, U>
+where
+	&'a T: UnsafeUnpin,
+	U: UnsafeUnpin,
 	T: ?Sized`
 
 
 
 `impl<'a, T, U> Unpin for PredicateStruct<'a, T, U>
 where
+	&'a T: Unpin,
 	U: Unpin,
 	T: ?Sized`
 
@@ -1370,15 +1420,17 @@ where
 
 `impl<'a, T, U> UnwindSafe for PredicateStruct<'a, T, U>
 where
+	&'a T: UnwindSafe,
 	U: UnwindSafe,
-	T: RefUnwindSafe + ?Sized`
+	T: ?Sized`
 
 
 
 `impl<'a, T, U> RefUnwindSafe for PredicateStruct<'a, T, U>
 where
+	&'a T: RefUnwindSafe,
 	U: RefUnwindSafe,
-	T: RefUnwindSafe + ?Sized`
+	T: ?Sized`
 
 
 ## HRTBPredicateStruct
@@ -1388,7 +1440,7 @@ where
 ```rust
 pub struct HRTBPredicateStruct<'a, T, U, F>
 where
-	for<'b> T: 'b + ?Sized,
+	for<'b> T: 'b + Sized,
 	U: Default,
 	F: FnFn(&'a T) -> U
 {	pub reference: &'a T,
@@ -1478,7 +1530,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for HRTBPredicateStruct<'a, T, U, F>
@@ -1497,49 +1549,57 @@ fn type_id(self: &Self) -> TypeId;
 
 `impl<'a, T, U, F> Send for HRTBPredicateStruct<'a, T, U, F>
 where
+	&'a T: Send,
 	U: Send,
-	F: Send,
-	T: Sync + ?Sized`
+	F: Send`
 
 
 
 `impl<'a, T, U, F> Sync for HRTBPredicateStruct<'a, T, U, F>
 where
+	&'a T: Sync,
 	U: Sync,
-	F: Sync,
-	T: Sync + ?Sized`
+	F: Sync`
 
 
 
 `impl<'a, T, U, F> Freeze for HRTBPredicateStruct<'a, T, U, F>
 where
+	&'a T: Freeze,
 	U: Freeze,
-	F: Freeze,
-	T: ?Sized`
+	F: Freeze`
+
+
+
+`impl<'a, T, U, F> UnsafeUnpin for HRTBPredicateStruct<'a, T, U, F>
+where
+	&'a T: UnsafeUnpin,
+	U: UnsafeUnpin,
+	F: UnsafeUnpin`
 
 
 
 `impl<'a, T, U, F> Unpin for HRTBPredicateStruct<'a, T, U, F>
 where
+	&'a T: Unpin,
 	U: Unpin,
-	F: Unpin,
-	T: ?Sized`
+	F: Unpin`
 
 
 
 `impl<'a, T, U, F> UnwindSafe for HRTBPredicateStruct<'a, T, U, F>
 where
+	&'a T: UnwindSafe,
 	U: UnwindSafe,
-	F: UnwindSafe,
-	T: RefUnwindSafe + ?Sized`
+	F: UnwindSafe`
 
 
 
 `impl<'a, T, U, F> RefUnwindSafe for HRTBPredicateStruct<'a, T, U, F>
 where
+	&'a T: RefUnwindSafe,
 	U: RefUnwindSafe,
-	F: RefUnwindSafe,
-	T: RefUnwindSafe + ?Sized`
+	F: RefUnwindSafe`
 
 
 
@@ -1667,7 +1727,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for Direction
@@ -1713,6 +1773,10 @@ fn eq(self: &Self, other: &Direction) -> bool;
 
 
 `impl Freeze for Direction`
+
+
+
+`impl UnsafeUnpin for Direction`
 
 
 
@@ -1825,7 +1889,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for TrafficLight
@@ -1859,6 +1923,10 @@ fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
 
 
 `impl Freeze for TrafficLight`
+
+
+
+`impl UnsafeUnpin for TrafficLight`
 
 
 
@@ -1975,7 +2043,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for Weather
@@ -2009,6 +2077,10 @@ fn fmt(self: &Self, f: &mut Formatter<'_>) -> Result;
 
 
 `impl Freeze for Weather`
+
+
+
+`impl UnsafeUnpin for Weather`
 
 
 
@@ -2121,7 +2193,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for Status<T, E>
@@ -2164,6 +2236,13 @@ where
 where
 	T: Freeze,
 	E: Freeze`
+
+
+
+`impl<T, E> UnsafeUnpin for Status<T, E>
+where
+	T: UnsafeUnpin,
+	E: UnsafeUnpin`
 
 
 
@@ -2279,7 +2358,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for GroupBlock
@@ -2322,7 +2401,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for GroupBlock
@@ -2403,6 +2482,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 
+`impl UnsafeUnpin for GroupBlock`
+
+
+
 `impl Unpin for GroupBlock`
 
 
@@ -2466,7 +2549,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for RawBlock
@@ -2509,7 +2592,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for RawBlock
@@ -2614,6 +2697,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 
+`impl UnsafeUnpin for RawBlock`
+
+
+
 `impl Unpin for RawBlock`
 
 
@@ -2677,7 +2764,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for EmptyElement
@@ -2720,7 +2807,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for EmptyElement
@@ -2801,6 +2888,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 
+`impl UnsafeUnpin for EmptyElement`
+
+
+
 `impl Unpin for EmptyElement`
 
 
@@ -2868,7 +2959,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for NLines
@@ -2911,7 +3002,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for NLines
@@ -2992,6 +3083,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 
+`impl UnsafeUnpin for NLines`
+
+
+
 `impl Unpin for NLines`
 
 
@@ -3061,7 +3156,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for Title
@@ -3104,7 +3199,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for Title
@@ -3182,6 +3277,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 `impl Freeze for Title`
+
+
+
+`impl UnsafeUnpin for Title`
 
 
 
@@ -3272,7 +3371,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for ListBlock
@@ -3315,7 +3414,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for ListBlock
@@ -3393,6 +3492,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 `impl Freeze for ListBlock`
+
+
+
+`impl UnsafeUnpin for ListBlock`
 
 
 
@@ -3488,7 +3591,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for DropDown
@@ -3531,7 +3634,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for DropDown
@@ -3609,6 +3712,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 `impl Freeze for DropDown`
+
+
+
+`impl UnsafeUnpin for DropDown`
 
 
 
@@ -3708,7 +3815,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for InlineGroup
@@ -3751,7 +3858,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for InlineGroup
@@ -3832,6 +3939,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 
+`impl UnsafeUnpin for InlineGroup`
+
+
+
 `impl Unpin for InlineGroup`
 
 
@@ -3899,7 +4010,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for Space
@@ -3942,7 +4053,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for Space
@@ -4023,6 +4134,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 
+`impl UnsafeUnpin for Space`
+
+
+
 `impl Unpin for Space`
 
 
@@ -4090,7 +4205,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for Text
@@ -4133,7 +4248,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for Text
@@ -4238,6 +4353,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 
+`impl UnsafeUnpin for Text`
+
+
+
 `impl Unpin for Text`
 
 
@@ -4319,7 +4438,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for Bold
@@ -4362,7 +4481,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for Bold
@@ -4440,6 +4559,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 `impl Freeze for Bold`
+
+
+
+`impl UnsafeUnpin for Bold`
 
 
 
@@ -4524,7 +4647,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for Italic
@@ -4567,7 +4690,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for Italic
@@ -4645,6 +4768,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 `impl Freeze for Italic`
+
+
+
+`impl UnsafeUnpin for Italic`
 
 
 
@@ -4729,7 +4856,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for Underline
@@ -4772,7 +4899,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for Underline
@@ -4853,6 +4980,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 
+`impl UnsafeUnpin for Underline`
+
+
+
 `impl Unpin for Underline`
 
 
@@ -4920,7 +5051,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for CodeSpan
@@ -4963,7 +5094,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for CodeSpan
@@ -5068,6 +5199,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 
+`impl UnsafeUnpin for CodeSpan`
+
+
+
 `impl Unpin for CodeSpan`
 
 
@@ -5139,7 +5274,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for Link
@@ -5182,7 +5317,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for Link
@@ -5260,6 +5395,10 @@ fn to_markdown(self: &Self) -> String;
 
 
 `impl Freeze for Link`
+
+
+
+`impl UnsafeUnpin for Link`
 
 
 
@@ -5386,7 +5525,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for EnumGenerator
@@ -5420,6 +5559,10 @@ fn generate_page(item: &Item, index: &Index, paths: &Paths, external_crates: &Ex
 
 
 `impl Freeze for EnumGenerator`
+
+
+
+`impl UnsafeUnpin for EnumGenerator`
 
 
 
@@ -5535,7 +5678,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for FunctionGenerator
@@ -5561,6 +5704,10 @@ fn type_id(self: &Self) -> TypeId;
 
 
 `impl Freeze for FunctionGenerator`
+
+
+
+`impl UnsafeUnpin for FunctionGenerator`
 
 
 
@@ -5688,7 +5835,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for GenericGenerator
@@ -5714,6 +5861,10 @@ fn type_id(self: &Self) -> TypeId;
 
 
 `impl Freeze for GenericGenerator`
+
+
+
+`impl UnsafeUnpin for GenericGenerator`
 
 
 
@@ -5829,7 +5980,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for ImplsGenerator
@@ -5855,6 +6006,10 @@ fn type_id(self: &Self) -> TypeId;
 
 
 `impl Freeze for ImplsGenerator`
+
+
+
+`impl UnsafeUnpin for ImplsGenerator`
 
 
 
@@ -5958,7 +6113,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for ModuleItems<'a>
@@ -6001,7 +6156,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for ModuleItems<'a>
@@ -6075,6 +6230,10 @@ fn clone(self: &Self) -> ModuleItems<'a>;
 
 
 `impl<'a> Freeze for ModuleItems<'a>`
+
+
+
+`impl<'a> UnsafeUnpin for ModuleItems<'a>`
 
 
 
@@ -6152,7 +6311,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for ModuleField<'a>
@@ -6195,7 +6354,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for ModuleField<'a>
@@ -6261,6 +6420,10 @@ fn clone(self: &Self) -> ModuleField<'a>;
 
 
 `impl<'a> Freeze for ModuleField<'a>`
+
+
+
+`impl<'a> UnsafeUnpin for ModuleField<'a>`
 
 
 
@@ -6342,7 +6505,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for ModuleDocumentation<'a>
@@ -6385,7 +6548,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for ModuleDocumentation<'a>
@@ -6459,6 +6622,10 @@ fn clone(self: &Self) -> ModuleDocumentation<'a>;
 
 
 `impl<'a> Freeze for ModuleDocumentation<'a>`
+
+
+
+`impl<'a> UnsafeUnpin for ModuleDocumentation<'a>`
 
 
 
@@ -6538,7 +6705,7 @@ where
 
 
 ```rust
-unsafe fn clone_to_uninit(self: &Self, dst: *mut u8);
+unsafe fn clone_to_uninit(self: &Self, dest: *mut u8);
 ```
 
 `impl<T, U> Into<U> for ModuleContent<'a>
@@ -6581,7 +6748,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for ModuleContent<'a>
@@ -6647,6 +6814,10 @@ fn clone(self: &Self) -> ModuleContent<'a>;
 
 
 `impl<'a> Freeze for ModuleContent<'a>`
+
+
+
+`impl<'a> UnsafeUnpin for ModuleContent<'a>`
 
 
 
@@ -6767,7 +6938,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for ModuleGenerator<'a>
@@ -6793,6 +6964,10 @@ fn type_id(self: &Self) -> TypeId;
 
 
 `impl<'a> Freeze for ModuleGenerator<'a>`
+
+
+
+`impl<'a> UnsafeUnpin for ModuleGenerator<'a>`
 
 
 
@@ -6904,7 +7079,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for StructGenerator
@@ -6940,6 +7115,10 @@ fn generate_page(item: &Item, index: &Index, paths: &Paths, external_crates: &Ex
 
 
 `impl Freeze for StructGenerator`
+
+
+
+`impl UnsafeUnpin for StructGenerator`
 
 
 
@@ -7067,7 +7246,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for TypeGenerator
@@ -7093,6 +7272,10 @@ fn type_id(self: &Self) -> TypeId;
 
 
 `impl Freeze for TypeGenerator`
+
+
+
+`impl UnsafeUnpin for TypeGenerator`
 
 
 
@@ -7208,7 +7391,7 @@ where
 
 
 ```rust
-fn try_from(value: U) -> Result<T, >;
+fn try_from(value: U) -> Result<T, never>;
 ```
 
 `impl<T> Any for VisibilityGenerator
@@ -7234,6 +7417,10 @@ fn type_id(self: &Self) -> TypeId;
 
 
 `impl Freeze for VisibilityGenerator`
+
+
+
+`impl UnsafeUnpin for VisibilityGenerator`
 
 
 
